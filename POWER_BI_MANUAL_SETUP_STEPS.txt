@@ -1,0 +1,145 @@
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║              POWER BI DESKTOP - MANUAL SETUP INSTRUCTIONS               ║
+║                        (5-10 minutes to complete)                         ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+PREREQUISITE:
+─────────────
+✅ SQLite connector installed in Power BI Custom Connectors folder
+   If not done: Download from https://github.com/albertoriva/sqlite-connector-for-powerbi
+
+STEP 1: OPEN POWER BI DESKTOP
+──────────────────────────────
+1. Launch Power BI Desktop
+2. Click "Get Data" (Home tab)
+3. Search for "SQLite"
+4. Click "Connect"
+5. Enter path: C:\Users\sandh\product_management_system\inventory.db
+6. Click "OK"
+
+STEP 2: LOAD TABLES
+───────────────────
+In the Navigator window:
+1. ☑ Check "products"
+2. ☑ Check "inventory"
+3. ☑ Check "sales"
+4. ☑ Check "date"
+5. Click "Load"
+
+Wait for tables to load (should see 140 total rows)
+
+STEP 3: TRANSFORM DATA (POWER QUERY)
+────────────────────────────────────
+For SALES table - Convert Date column:
+1. Go to Power Query (Home → Edit Queries)
+2. Select "sales" table
+3. Click on "Date" column header
+4. Data Type → Date
+5. Click "OK"
+
+For SALES table - Convert QuantitySold & Revenue:
+1. Select "QuantitySold" column
+2. Data Type → Whole Number
+3. Select "Revenue" column
+4. Data Type → Decimal Number
+5. Click "Close & Apply"
+
+STEP 4: CREATE RELATIONSHIPS
+─────────────────────────────
+1. Go to "Model" view (on the left)
+2. Create Relationship 1 (Products → Inventory):
+   - Drag "ProductID" from products to "ProductID" in inventory
+   - Should show "One-to-One"
+3. Create Relationship 2 (Products → Sales):
+   - Drag "ProductID" from products to "ProductID" in sales
+   - Should show "One-to-Many"
+4. Create Relationship 3 (Date → Sales):
+   - Drag "Date" from date to "Date" in sales
+   - Should show "Many-to-One"
+
+STEP 5: CREATE DAX MEASURES
+────────────────────────────
+Go to "Report" view. For each measure below, click Home → New Measure:
+
+Measure 1 - Total Revenue
+Name: Total Revenue
+Formula: SUM(sales[Revenue])
+
+Measure 2 - Total Sales Qty
+Name: Total Sales Qty
+Formula: SUM(sales[QuantitySold])
+
+Measure 3 - Total Stock
+Name: Total Stock
+Formula: SUM(inventory[StockQuantity])
+
+Measure 4 - Low Stock Count
+Name: Low Stock Count
+Formula: COUNTROWS(FILTER(inventory, inventory[StockQuantity] < inventory[ReorderLevel]))
+
+Measure 5 - Inventory Turnover
+Name: Inventory Turnover
+Formula: DIVIDE([Total Sales Qty], [Total Stock])
+
+STEP 6: CREATE VISUALIZATIONS
+──────────────────────────────
+
+6a. KPI Cards (Top Row)
+────────────────────
+1. Insert → Card
+2. Add "Total Revenue" measure
+3. Repeat for: Total Sales Qty, Total Stock, Low Stock Count
+
+6b. Sales Trend (Line Chart)
+─────────────────────────
+1. Insert → Line Chart
+2. Axis: date[Date]
+3. Values: Total Revenue
+4. Format as monthly trend if desired
+
+6c. Top Products (Bar Chart)
+──────────────────────────
+1. Insert → Bar Chart
+2. Axis: products[ProductName]
+3. Values: Total Sales Qty
+4. Sort Descending by Total Sales Qty
+5. Limit to Top 10 if desired
+
+6d. Sales by Category (Donut Chart)
+───────────────────────────────────
+1. Insert → Donut Chart
+2. Legend: products[Category]
+3. Values: Total Revenue
+
+6e. Inventory Status (Table)
+──────────────────────────────
+1. Insert → Table
+2. Add columns:
+   - products[ProductName]
+   - inventory[StockQuantity]
+   - inventory[ReorderLevel]
+   - products[Category]
+
+6f. Slicers
+──────────
+1. Insert → Slicer
+2. Select: products[Category]
+3. Insert → Slicer
+4. Select: products[ProductName]
+
+STEP 7: SAVE AND PUBLISH
+─────────────────────────
+1. File → Save As
+2. Name: "Inventory_Management_Dashboard"
+3. Location: C:\Users\sandh\product_management_system\
+4. (Optional) File → Publish to upload to Power BI Service
+
+VERIFICATION
+─────────────
+✅ All KPI cards show data
+✅ Charts display correctly
+✅ Slicers filter data
+✅ Relationships show no errors
+
+DONE! 🎉

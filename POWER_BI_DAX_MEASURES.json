@@ -1,0 +1,9 @@
+{
+  "Total Revenue": "SUM(sales[Revenue])",
+  "Total Sales Qty": "SUM(sales[QuantitySold])",
+  "Total Stock": "SUM(inventory[StockQuantity])",
+  "Low Stock Count": "COUNTROWS(FILTER(inventory, inventory[StockQuantity] < inventory[ReorderLevel]))",
+  "Inventory Turnover": "DIVIDE([Total Sales Qty], [Total Stock])",
+  "Average Sales": "AVERAGE(sales[QuantitySold])",
+  "Top Product": "MAXX(TOPN(1, ALL(products[ProductName]), [Total Sales Qty], DESC), products[ProductName])"
+}

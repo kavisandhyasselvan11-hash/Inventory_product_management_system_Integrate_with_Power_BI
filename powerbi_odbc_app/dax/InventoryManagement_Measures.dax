@@ -1,0 +1,6 @@
+Total Revenue = SUM(Sales[Revenue])
+Total Units Sold = SUM(Sales[QuantitySold])
+Total Stock = SUM(Inventory[StockQuantity])
+Low Stock Items = COUNTROWS(FILTER(Inventory, Inventory[StockQuantity] < Inventory[ReorderLevel]))
+Inventory Value = SUMX(Inventory, Inventory[StockQuantity] * RELATED(Products[UnitPrice]))
+Average Unit Price = AVERAGE(Products[UnitPrice])

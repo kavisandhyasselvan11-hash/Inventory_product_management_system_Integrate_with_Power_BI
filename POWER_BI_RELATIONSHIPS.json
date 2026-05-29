@@ -1,0 +1,29 @@
+[
+  {
+    "name": "Products_Inventory",
+    "from_table": "products",
+    "from_column": "ProductID",
+    "to_table": "inventory",
+    "to_column": "ProductID",
+    "cardinality": "One-to-One",
+    "direction": "Single"
+  },
+  {
+    "name": "Products_Sales",
+    "from_table": "products",
+    "from_column": "ProductID",
+    "to_table": "sales",
+    "to_column": "ProductID",
+    "cardinality": "One-to-Many",
+    "direction": "Single"
+  },
+  {
+    "name": "Date_Sales",
+    "from_table": "date",
+    "from_column": "Date",
+    "to_table": "sales",
+    "to_column": "Date",
+    "cardinality": "Many-to-One",
+    "direction": "Single"
+  }
+]

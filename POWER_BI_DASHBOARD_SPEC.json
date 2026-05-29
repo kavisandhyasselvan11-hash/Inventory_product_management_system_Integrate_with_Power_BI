@@ -1,0 +1,139 @@
+{
+  "page_layout": {
+    "orientation": "Landscape",
+    "size": "1920 x 1080"
+  },
+  "elements": [
+    {
+      "type": "KPI Card",
+      "name": "Total Revenue",
+      "measure": "Total Revenue",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "width": 250,
+        "height": 150
+      },
+      "format": "Currency"
+    },
+    {
+      "type": "KPI Card",
+      "name": "Total Units Sold",
+      "measure": "Total Sales Qty",
+      "position": {
+        "x": 300,
+        "y": 0,
+        "width": 250,
+        "height": 150
+      },
+      "format": "Number"
+    },
+    {
+      "type": "KPI Card",
+      "name": "Total Inventory",
+      "measure": "Total Stock",
+      "position": {
+        "x": 600,
+        "y": 0,
+        "width": 250,
+        "height": 150
+      },
+      "format": "Number"
+    },
+    {
+      "type": "KPI Card",
+      "name": "Low Stock Items",
+      "measure": "Low Stock Count",
+      "position": {
+        "x": 900,
+        "y": 0,
+        "width": 250,
+        "height": 150
+      },
+      "format": "Number"
+    },
+    {
+      "type": "Line Chart",
+      "name": "Sales Trend",
+      "axis": "date[Date]",
+      "values": [
+        "Total Revenue"
+      ],
+      "position": {
+        "x": 0,
+        "y": 200,
+        "width": 500,
+        "height": 300
+      }
+    },
+    {
+      "type": "Bar Chart",
+      "name": "Top 10 Products",
+      "axis": "products[ProductName]",
+      "values": [
+        "Total Sales Qty"
+      ],
+      "position": {
+        "x": 550,
+        "y": 200,
+        "width": 500,
+        "height": 300
+      },
+      "sort_by": "Total Sales Qty",
+      "sort_order": "Descending",
+      "top_n": 10
+    },
+    {
+      "type": "Donut Chart",
+      "name": "Sales by Category",
+      "legend": "products[Category]",
+      "values": [
+        "Total Revenue"
+      ],
+      "position": {
+        "x": 1100,
+        "y": 200,
+        "width": 400,
+        "height": 300
+      }
+    },
+    {
+      "type": "Table",
+      "name": "Inventory Status",
+      "columns": [
+        "products[ProductName]",
+        "inventory[StockQuantity]",
+        "inventory[ReorderLevel]",
+        "products[Category]"
+      ],
+      "position": {
+        "x": 0,
+        "y": 550,
+        "width": 1500,
+        "height": 250
+      }
+    },
+    {
+      "type": "Slicer",
+      "name": "Category Filter",
+      "field": "products[Category]",
+      "position": {
+        "x": 0,
+        "y": 850,
+        "width": 200,
+        "height": 50
+      }
+    },
+    {
+      "type": "Slicer",
+      "name": "Product Filter",
+      "field": "products[ProductName]",
+      "position": {
+        "x": 250,
+        "y": 850,
+        "width": 200,
+        "height": 50
+      }
+    }
+  ]
+}
